@@ -43,11 +43,18 @@ function App() {
     try {
       setLoading(true);
       const data = await apiService.getCurrencies();
-      setCurrencies(data);
-      setError(null);
+      // Ensure data is an array before setting
+      if (Array.isArray(data)) {
+        setCurrencies(data);
+        setError(null);
+      } else {
+        throw new Error('Invalid data format received');
+      }
     } catch (err) {
-      setError('Fehler beim Laden der Währungen');
+      setError('Fehler beim Laden der Währungen. Bitte starten Sie das Backend.');
       console.error('Error fetching currencies:', err);
+      // Set empty array on error to prevent crashes
+      setCurrencies([]);
     } finally {
       setLoading(false);
     }
@@ -97,6 +104,9 @@ function App() {
 
   // Get currency symbols
   const getSymbol = (code) => {
+    if (!Array.isArray(currencies) || currencies.length === 0) {
+      return '';
+    }
     const currency = currencies.find((c) => c.code === code);
     return currency?.symbol || '';
   };
