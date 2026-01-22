@@ -43,11 +43,18 @@ function App() {
     try {
       setLoading(true);
       const data = await apiService.getCurrencies();
+
+      // Debug logging
+      console.log('Received data:', data);
+      console.log('Is array?', Array.isArray(data));
+      console.log('Data type:', typeof data);
+
       // Ensure data is an array before setting
       if (Array.isArray(data)) {
         setCurrencies(data);
         setError(null);
       } else {
+        console.error('Data is not an array. Received:', data);
         throw new Error('Invalid data format received');
       }
     } catch (err) {
